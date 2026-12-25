@@ -2,7 +2,7 @@ PLUGIN_NAME := agent
 PLUGIN_SRC := callback_plugins/$(PLUGIN_NAME).py
 INSTALL_DIR := $(HOME)/.ansible/plugins/callback
 
-.PHONY: install uninstall test lint fmt build dev bench check release-patch release-minor release-major
+.PHONY: install uninstall test coverage lint fmt build dev bench check release-patch release-minor release-major
 
 install: $(PLUGIN_SRC)
 	@mkdir -p $(INSTALL_DIR)
@@ -15,6 +15,9 @@ uninstall:
 
 test:
 	uv run pytest tests/ -v
+
+coverage:
+	uv run pytest --cov=src --cov-report=xml
 
 lint:
 	python3 -m py_compile callback_plugins/agent.py
